@@ -241,7 +241,7 @@
     }
 
     a {
-      color: #FFFFFF;
+      color: var(--link-color, #FFFFFF);
       text-decoration: underline;
       text-underline-offset: 2px;
       font-weight: 600;
@@ -263,12 +263,62 @@
     .credits-card {
       background-color: var(--surface);
       border-radius: var(--radius-card);
-      padding: 16px 20px;
+      padding: 18px 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       margin-top: 4px;
+    }
+
+    .guara-logo {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-light {
+      display: none;
+    }
+
+    .logo-dark {
+      display: block;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F3F5F5;
+        --surface: #FFFFFF;
+        --surface-high: #E8EDED;
+        --tile-border: #C5CECE;
+        --text-primary: #151919;
+        --text-secondary: #485454;
+        --text-absent: #6A7575;
+        --link-color: #151919;
+      }
+
+      .logo-dark {
+        display: none;
+      }
+
+      .logo-light {
+        display: block;
+      }
+
+      .tile.correct,
+      .tile.present,
+      .section-badge,
+      .pill.accent-blue {
+        color: #F2F5F5;
+      }
+
+      .tile.absent,
+      .section-badge.muted {
+        background-color: #D7DEDE;
+        color: #485454;
+        box-shadow: none;
+      }
     }
 
     .credits-card p {
@@ -451,13 +501,14 @@
         <h2>Contato</h2>
       </div>
       <p>
-        Em caso de dúvidas sobre esta Política de Privacidade, entre em contato com o desenvolvedor:
-        <a href="https://www.linkedin.com/in/guilherme-houck/" target="_blank" rel="noopener noreferrer">Guilherme Houck</a>
-        — Guará App Studio.
+        Em caso de dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail:
+        <a href="mailto:guara.appstudio@gmail.com">guara.appstudio@gmail.com</a>.
       </p>
     </section>
 
     <footer class="credits-card">
+      <img class="guara-logo logo-dark" src="../guara_logo_dark_mode.svg" alt="Guará App Studio" />
+      <img class="guara-logo logo-light" src="../guara_logo_light_mode.svg" alt="Guará App Studio" />
       <p>
         Lista de palavras baseada no projeto Verbete por
         <a href="https://www.linkedin.com/in/samuel-santos-aa4573278/" target="_blank" rel="noopener noreferrer">Samuel Santos</a>.
