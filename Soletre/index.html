@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151919" />
+  <title>Política de Privacidade — Soletre</title>
+  <link rel="icon" type="image/webp" href="./ic_launcher.webp" />
+  <style>
+    :root {
+      --bg: #151919;
+      --surface: #1D2222;
+      --surface-high: #252C2C;
+      --blue: #1E93E6;
+      --orange: #FF9419;
+      --absent: rgba(0, 0, 0, 0.47);
+      --tile-border: #343C3C;
+      --text-primary: #F2F5F5;
+      --text-secondary: #A3B0B0;
+      --text-absent: #8A9494;
+      --radius-card: 16px;
+      --radius-tile: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 36px 16px 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 12px 18px;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .tile {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-tile);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .tile.correct {
+      background-color: var(--blue);
+    }
+
+    .tile.present {
+      background-color: var(--orange);
+    }
+
+    .tile.absent {
+      background-color: var(--absent);
+      color: var(--text-absent);
+      box-shadow: inset 0 0 0 1px var(--tile-border);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--surface);
+      color: var(--text-primary);
+    }
+
+    .pill.accent-blue {
+      background-color: var(--blue);
+    }
+
+    .pill.accent-orange {
+      background-color: var(--surface-high);
+      color: var(--orange);
+    }
+
+    .card {
+      background-color: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.summary {
+      background-color: var(--surface-high);
+      border-left: 4px solid var(--blue);
+    }
+
+    .card.summary p {
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-tile);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: var(--text-primary);
+      background-color: var(--blue);
+    }
+
+    .section-badge.orange {
+      background-color: var(--orange);
+    }
+
+    .section-badge.muted {
+      background-color: var(--absent);
+      color: var(--text-absent);
+      box-shadow: inset 0 0 0 1px var(--tile-border);
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    p strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background-color: var(--blue);
+    }
+
+    li.alt::before {
+      background-color: var(--orange);
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .credits-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .credits-card p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--text-absent);
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 24px 12px 44px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      .tile {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <img class="app-icon" src="./ic_launcher.webp" alt="Ícone do aplicativo Soletre" />
+
+      <div class="wordmark" aria-hidden="true">
+        <span class="tile correct">S</span>
+        <span class="tile absent">O</span>
+        <span class="tile present">L</span>
+        <span class="tile correct">E</span>
+        <span class="tile absent">T</span>
+        <span class="tile present">R</span>
+        <span class="tile correct">E</span>
+      </div>
+
+      <div>
+        <h1>Política de Privacidade</h1>
+        <p class="subtitle">Guará App Studio · Última atualização: 31 de dezembro de 2026</p>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill accent-blue">Zero coleta de dados</span>
+        <span class="pill accent-orange">100% offline</span>
+        <span class="pill">Sem anúncios</span>
+      </div>
+    </header>
+
+    <section class="card summary">
+      <p>
+        O <strong>Soletre</strong> foi desenvolvido para ser um jogo simples, offline e respeitoso
+        com a sua privacidade. <strong>O aplicativo não coleta, não armazena em servidores
+        externos, não vende e não compartilha nenhum dado pessoal ou de uso.</strong>
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge">1</span>
+        <h2>Coleta de dados</h2>
+      </div>
+      <p>
+        Não coletamos nenhum tipo de informação pessoal, identificador de dispositivo, endereço IP,
+        dados de localização ou telemetria de uso.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge orange">2</span>
+        <h2>Permissões e funcionamento offline</h2>
+      </div>
+      <p>
+        O Soletre funciona inteiramente offline com as listas de palavras embutidas no próprio
+        aplicativo. Ele <strong>não solicita</strong> permissão de acesso à internet, câmera,
+        microfone, contatos, localização ou arquivos.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge muted">3</span>
+        <h2>Armazenamento local</h2>
+      </div>
+      <p>
+        Para que o jogo mantenha suas preferências e progresso entre sessões, os dados abaixo ficam
+        salvos <strong>exclusivamente no seu dispositivo</strong> (via Android Jetpack DataStore):
+      </p>
+      <ul>
+        <li><strong>Preferências:</strong> modo difícil, vibração, modo daltônico e opções do modo livre.</li>
+        <li class="alt"><strong>Progresso:</strong> estado atual das partidas nos modos Diário e Livre.</li>
+        <li><strong>Estatísticas locais:</strong> jogos, vitórias, sequência atual, melhor sequência e distribuição de tentativas.</li>
+      </ul>
+      <p>
+        Você pode apagar esses dados a qualquer momento limpando o armazenamento do aplicativo nas
+        configurações do Android ou desinstalando o Soletre.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge">4</span>
+        <h2>Backup automático do Android</h2>
+      </div>
+      <p>
+        O aplicativo utiliza o backup padrão do sistema Android (<code>allowBackup</code>). Caso o
+        backup automático esteja ativado no seu aparelho, suas preferências e estatísticas locais
+        podem ser salvas na sua própria conta Google. O desenvolvedor não tem acesso a essas
+        informações.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge orange">5</span>
+        <h2>Anúncios e serviços de terceiros</h2>
+      </div>
+      <p>
+        O Soletre <strong>não exibe anúncios</strong> e <strong>não utiliza</strong> SDKs de
+        análise (analytics), rastreamento ou relatórios de falhas de terceiros. Esta página também
+        não utiliza cookies, scripts ou fontes externas.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge muted">6</span>
+        <h2>Compartilhamento e links externos</h2>
+      </div>
+      <ul>
+        <li>
+          <strong>Compartilhar resultado:</strong> ao tocar em <em>Compartilhar</em>, o aplicativo
+          apenas abre o menu nativo do Android com o texto da grade de resultados para que você
+          escolha onde enviar. Nenhum dado é enviado automaticamente.
+        </li>
+        <li class="alt">
+          <strong>Links externos:</strong> os links na tela de Configurações e o acesso a esta
+          Política de Privacidade são abertos no navegador apenas quando você toca neles.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge">7</span>
+        <h2>Crianças e adolescentes</h2>
+      </div>
+      <p>
+        Por não coletar nenhum dado pessoal, o Soletre não coleta informações de crianças ou
+        adolescentes.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge orange">8</span>
+        <h2>Alterações nesta política</h2>
+      </div>
+      <p>
+        Caso haja alguma mudança no funcionamento do aplicativo que afete a privacidade, esta
+        página será atualizada com a nova data de revisão no topo.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="section-badge">9</span>
+        <h2>Contato</h2>
+      </div>
+      <p>
+        Em caso de dúvidas sobre esta Política de Privacidade, entre em contato com o desenvolvedor:
+        <a href="https://www.linkedin.com/in/guilherme-houck/" target="_blank" rel="noopener noreferrer">Guilherme Houck</a>
+        — Guará App Studio.
+      </p>
+    </section>
+
+    <footer class="credits-card">
+      <p>
+        Lista de palavras baseada no projeto Verbete por
+        <a href="https://www.linkedin.com/in/samuel-santos-aa4573278/" target="_blank" rel="noopener noreferrer">Samuel Santos</a>.
+      </p>
+      <p class="footer-note">Desenvolvido por Guilherme Houck · Guará App Studio</p>
+    </footer>
+  </main>
+</body>
+</html>
